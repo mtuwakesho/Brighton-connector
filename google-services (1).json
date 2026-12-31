@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "327613489",
+    "project_id": "brighton-connect",
+    "storage_bucket": "brighton-connect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:327613489:android:bf7e8ab1c54462cf7fe910",
+        "android_client_info": {
+          "package_name": "com.brighton.connect"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB2OwGT71RySm52UV3UH567LwYdcVjZTpU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

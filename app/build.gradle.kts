@@ -27,4 +27,5 @@ dependencies {
     implementation("androidx.activity:activity-compose:1.13.0")
     implementation(platform("com.google.firebase:firebase-bom:34.17.0"))
     implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
 }

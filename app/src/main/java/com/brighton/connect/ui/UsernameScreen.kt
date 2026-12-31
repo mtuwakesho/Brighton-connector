@@ -19,7 +19,7 @@ fun UsernameGate(content: @Composable () -> Unit) {
     var failed by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf("") }
     var attempt by remember { mutableIntStateOf(0) }
-    var inviting by remember { mutableStateOf(false) }
+    var page by remember { mutableStateOf("home") }
 
     LaunchedEffect(uid, attempt) {
         loading = true
@@ -58,13 +58,17 @@ fun UsernameGate(content: @Composable () -> Unit) {
             }
     }
 
-    if (saved.isNotEmpty() && inviting) {
-        InviteScreen(myName = saved, onBack = { inviting = false })
+    if (saved.isNotEmpty() && page == "invites") {
+        InviteScreen(myName = saved, onBack = { page = "home" })
+    } else if (saved.isNotEmpty() && page == "profile") {
+        ProfileScreen(username = saved, onBack = { page = "home" })
     } else if (saved.isNotEmpty()) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.weight(1f)) { content() }
-            Button(onClick = { inviting = true }) { Text("Invites") }
-            Text("Your username: @$saved")
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Button(onClick = { page = "invites" }) { Text("Invites") }
+                Button(onClick = { page = "profile" }) { Text("Profile") }
+            }
         }
     } else {
         Column(

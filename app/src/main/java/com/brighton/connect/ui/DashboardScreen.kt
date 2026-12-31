@@ -57,4 +57,10 @@ fun DashboardScreen() {
 
 @Composable
 private fun InfoCard(title: String, value: String) {
-    Card(modifier = Modifier.f
+    Card(modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(20.dp)) {
+            Text(title, style = MaterialTheme.typography.labelLarge)
+            Text(value, style = MaterialTheme.typography.titleLarge)
+        }
+    }
+}

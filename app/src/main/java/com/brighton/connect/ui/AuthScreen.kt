@@ -26,7 +26,7 @@ fun AuthGate() {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         if (signedIn) {
             Column {
-                Box(Modifier.weight(1f)) { DashboardScreen() }
+                Box(Modifier.weight(1f)) { UsernameGate { DashboardScreen() } }
                 TextButton(
                     onClick = { auth.signOut() },
                     modifier = Modifier.fillMaxWidth().navigationBarsPadding()

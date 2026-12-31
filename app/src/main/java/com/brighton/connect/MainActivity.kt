@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.SystemBarStyle
 import android.graphics.Color
 import com.brighton.connect.ui.BrightonTheme
-import com.brighton.connect.ui.DashboardScreen
+import com.brighton.connect.ui.AuthGate
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -16,6 +16,6 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)
         )
-        setContent { BrightonTheme { DashboardScreen() } }
+        setContent { BrightonTheme { AuthGate() } }
     }
 }

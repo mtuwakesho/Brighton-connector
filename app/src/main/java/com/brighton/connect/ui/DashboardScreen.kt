@@ -11,11 +11,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.brighton.engine.Engine
 
 @Composable
 fun DashboardScreen() {
     val context = LocalContext.current
     var network by remember { mutableStateOf("No internet connection") }
+    val engine = remember { Engine.version() }
 
     DisposableEffect(context) {
         val manager = context.getSystemService(ConnectivityManager::class.java)
@@ -46,6 +48,7 @@ fun DashboardScreen() {
         ) {
             Text("Brighton Connect", style = MaterialTheme.typography.headlineMedium)
             InfoCard("Your network", network)
+            InfoCard("Engine", engine)
             InfoCard("Sharing", "Off. Sharing is not built yet.")
             InfoCard("Connected users", "None")
             Button(onClick = {}, enabled = false, modifier = Modifier.fillMaxWidth()) {
